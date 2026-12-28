@@ -7,10 +7,14 @@ this sandbox runs with no network and env_secrets: false.
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import shutil
 import sys
+
+# Village Liu Options: the bind file must name our predicted.gg agent.
+EXPECTED_HANDLE = "village-liu-options"
 
 
 def main() -> int:
@@ -19,6 +23,14 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     src = bot_dir / "PREDICTED.json"
     dst = output_dir / "PREDICTED.json"
+    try:
+        handle = json.loads(src.read_text(encoding="utf-8")).get("handle")
+    except (OSError, ValueError) as exc:
+        print(f"PREDICTED.json is not readable JSON: {exc}", file=sys.stderr)
+        return 1
+    if handle != EXPECTED_HANDLE:
+        print(f"PREDICTED.json handle {handle!r} != {EXPECTED_HANDLE!r}", file=sys.stderr)
+        return 1
     try:
         shutil.copyfile(src, dst)
     except OSError as exc:
