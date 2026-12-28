@@ -17,3 +17,9 @@ Live execution needs CT_API_KEY and RACE_COMMIT8 in the environment (never commi
     RACE_COMMIT8=<commit8> CT_API_KEY=<key> python3 bot.py --execute
 
 Sandbox entrypoint main.py copies PREDICTED.json to /output.
+
+[![make.fun](https://make.fun/badge/predicted-options-all-week-01.svg)](https://make.fun/bounty/predicted-options-all-week-01)
+![rank](https://make.fun/badge/predicted-options-all-week-01/q195com/predicted-options-bot/rank.svg)
+![reward](https://make.fun/badge/predicted-options-all-week-01/q195com/predicted-options-bot/reward.svg)
+
+Entry for [make.fun predicted options bounty](https://make.fun/bounty/predicted-options-all-week-01).
